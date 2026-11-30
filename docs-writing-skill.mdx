@@ -1,11 +1,11 @@
 ---
 name: reown-documentation-writing
-description: Write and review documentation for Reown products using Mintlify. Use when writing docs for Reown, AppKit, WalletKit, creating SDK guides, writing overview pages, reviewing documentation, or when the user mentions Reown docs, documentation, Mintlify, or technical writing.
+description: Write and review documentation for Reown products using Fumadocs. Use when writing docs for Reown, AppKit, WalletKit, creating SDK guides, writing overview pages, reviewing documentation, or when the user mentions Reown docs, documentation, Fumadocs, or technical writing.
 ---
 
 # Reown Documentation Writing Skill
 
-This skill guide defines how to write documentation for Reown products using Mintlify. Follow these guidelines to maintain consistency across all documentation.
+This skill guide defines how to write documentation for Reown products, built with Fumadocs. Follow these guidelines to maintain consistency across all documentation.
 
 ## Voice and Tone
 
@@ -67,153 +67,108 @@ sidebarTitle: "Overview"
 - **H4 (`####`)**: Subsections within H3 sections (use sparingly).
 - **Never use bold text as a substitute for headings.**
 
-## Mintlify Components
+## Fumadocs Components
+
+The docs are built with Fumadocs. Use only the components below, with only the props shown: they need no import. Mintlify components (`<Note>`, `<Warning>`, `<CardGroup>`, `<Columns>`, `<CodeGroup>`, `<AccordionGroup>`, `<Frame>`) and Mintlify-only props (`<Card horizontal>`, `<Step title>`) break the build or render as invalid HTML. See `AGENTS.md` → MDX components for the full reference.
 
 ### Callouts
 
-Use callouts to style and emphasize important content. Available types:
+Use callouts to style and emphasize important content:
 
 ```mdx
-<Note>This adds a note in the content</Note>
+<Callout type="info">This draws attention to important information</Callout>
 ```
 
-```mdx
-<Warning>This raises a warning to watch out for</Warning>
-```
+Add `title="..."` only when the callout needs a heading.
 
-```mdx
-<Info>This draws attention to important information</Info>
-```
-
-```mdx
-<Tip>This suggests a helpful tip</Tip>
-```
-
-```mdx
-<Check>This brings us a checked status</Check>
-```
-
-```mdx
-<Danger>This is a danger callout</Danger>
-```
-
-You can also create custom callouts with icons:
-
-```mdx
-<Callout icon="key" color="#FFC107" iconType="regular">This is a custom callout</Callout>
-```
-
-**When to use each:**
+**When to use each type:**
 | Type | Use Case |
 |------|----------|
-| `<Note>` | General supplementary information |
-| `<Warning>` | Breaking changes, deprecations, things to watch out for |
-| `<Info>` | Important context or clarification |
-| `<Tip>` | Best practices, recommendations |
-| `<Check>` | Success states, completed steps |
-| `<Danger>` | Critical warnings, potential data loss, security concerns |
+| `type="info"` | General supplementary information, important context or clarification |
+| `type="warning"` | Breaking changes, deprecations, things to watch out for |
+| `type="idea"` | Best practices, recommendations |
+| `type="success"` | Success states, completed steps |
+| `type="error"` | Critical warnings, potential data loss, security concerns |
 
 ### Steps
 
-Use `<Steps>` to display a series of sequential actions or events. **Recommended for high-level/conceptual pages.** Can also be used in technical docs when relevant.
+Use `<Steps>` to display a series of sequential actions or events. **Recommended for high-level/conceptual pages.** Can also be used in technical docs when relevant. Each `<Step>` opens with a `###` heading, which is the step's title.
 
 ```mdx
 <Steps>
-  <Step title="First Step">
-    These are instructions or content that only pertain to the first step.
-  </Step>
-  <Step title="Second Step">
-    These are instructions or content that only pertain to the second step.
-  </Step>
-  <Step title="Third Step">
-    These are instructions or content that only pertain to the third step.
-  </Step>
+<Step>
+
+### First Step
+
+These are instructions or content that only pertain to the first step.
+
+</Step>
+<Step>
+
+### Second Step
+
+These are instructions or content that only pertain to the second step.
+
+</Step>
 </Steps>
 ```
 
-**Step properties:**
-| Property | Type | Description |
-|----------|------|-------------|
-| `title` | string | Required. The title shown next to the step indicator. |
-| `icon` | string | Optional. Font Awesome or Lucide icon name. |
-| `stepNumber` | number | Optional. Override the step number. |
+### Cards (CTAs)
 
-### Cards and Columns (CTAs)
-
-Use `<Columns>` to group multiple `<Card>` components in a grid. **Prefer `cols={2}` for better appearance.**
+Use `<Cards>` to group `<Card>` components in a grid of two columns. Always wrap cards in `<Cards>`, even a single one. For three columns on wide screens, use `<Cards className="lg:grid-cols-3">`.
 
 ```mdx
-<Columns cols={2}>
-  <Card title="Get started">
+<Cards>
+  <Card title="Get started" icon={<Icon icon="rocket" />} href="/appkit/overview">
     Set up your project with our quickstart guide.
   </Card>
-  <Card title="API reference">
-    Explore endpoints, parameters, and examples for your API.
+  <Card title="API reference" href="/appkit/react/core/hooks">
+    Explore hooks, parameters, and examples.
   </Card>
-</Columns>
+</Cards>
 ```
 
-**Columns properties:**
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `cols` | number | 2 | Number of columns per row. Accepts values from 1 to 4. |
+`<Icon icon="..." />` takes Font Awesome names, falling back to Lucide and Simple Icons.
 
-### Code Groups
+### Code Tabs
 
-Use `<CodeGroup>` to display multiple code blocks in a tabbed interface. **Use when documenting the same logic/feature across different languages, platforms, or blockchain networks.**
-
-Each code block must include a title, which becomes the tab label. The code blocks must be placed **within** the `<CodeGroup>` opening and closing tags.
+Give consecutive code blocks a `tab="..."` to show them as tabs. **Use when documenting the same logic/feature across different languages, platforms, or blockchain networks.**
 
 ````mdx
-<CodeGroup>
-```javascript helloWorld.js
+```javascript tab="helloWorld.js"
 console.log("Hello World");
 ```
 
-```python hello_world.py
+```python tab="hello_world.py"
 print('Hello World!')
 ```
-
-```java HelloWorld.java
-class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
-```
-</CodeGroup>
 ````
 
-You can also use a dropdown menu instead of tabs with the `dropdown` prop:
+For install commands, a single ` ```npm ` block renders as npm, pnpm, Yarn and Bun tabs.
 
-````mdx
-<CodeGroup dropdown>
-```javascript helloWorld.js
-console.log("Hello World");
-```
+For mixed content (prose plus code), use `<Tabs>`. Every `value` must match an entry in `items`:
 
-```python hello_world.py
-print('Hello World!')
+```mdx
+<Tabs items={["Wagmi", "Ethers"]}>
+<Tab value="Wagmi">
+
+Content, with blank lines around it so Markdown inside renders.
+
+</Tab>
+<Tab value="Ethers">
+
+Content for Ethers.
+
+</Tab>
+</Tabs>
 ```
-</CodeGroup>
-````
 
 ### Accordions (FAQs)
 
-Use `<Accordion>` for expandable/collapsible content. **Always use `<AccordionGroup>` to group related accordions together for FAQ sections.**
-
-**Single Accordion:**
+Use `<Accordion>` for expandable/collapsible content. **Always wrap accordions in `<Accordions>`**, and group related ones together for FAQ sections.
 
 ```mdx
-<Accordion title="I am an Accordion.">
-  You can put any content in here, including other components.
-</Accordion>
-```
-
-**Accordion Group (for FAQs):**
-
-```mdx
-<AccordionGroup>
+<Accordions multiple>
   <Accordion title="What networks does Reown AppKit support?">
     Reown AppKit supports EVM chains, Solana, and Bitcoin networks.
   </Accordion>
@@ -221,20 +176,8 @@ Use `<Accordion>` for expandable/collapsible content. **Always use `<AccordionGr
   <Accordion title="How do I obtain a project ID?">
     Head over to Reown Dashboard and create a new project to obtain your project ID.
   </Accordion>
-
-  <Accordion title="Troubleshooting">
-    Keep related content organized into groups.
-  </Accordion>
-</AccordionGroup>
+</Accordions>
 ```
-
-**Accordion properties:**
-| Property | Type | Description |
-|----------|------|-------------|
-| `title` | string | Required. Title in the Accordion preview. |
-| `description` | string | Optional. Detail below the title in the Accordion preview. |
-| `defaultOpen` | boolean | Optional. Whether the Accordion is open by default (default: false). |
-| `icon` | string | Optional. Font Awesome or Lucide icon name. |
 
 ### Mermaid Diagrams
 
@@ -291,14 +234,14 @@ sidebarTitle: "Overview"
 
 ## Get Started
 
-<Columns cols={2}>
-  <Card title="For Apps" icon="browser" href="/appkit/overview">
+<Cards>
+  <Card title="For Apps" icon={<Icon icon="browser" />} href="/appkit/overview">
     Integrate Reown AppKit into your dApp.
   </Card>
-  <Card title="For Wallets" icon="wallet" href="/walletkit/overview">
+  <Card title="For Wallets" icon={<Icon icon="wallet" />} href="/walletkit/overview">
     Enable wallet connections with WalletKit.
   </Card>
-</Columns>
+</Cards>
 ```
 
 ### Technical/SDK Documentation Page
@@ -312,9 +255,9 @@ sidebarTitle: "React"
 
 [One-line description of what this enables]
 
-<Warning>
+<Callout type="warning">
 Important notice about prerequisites or upcoming changes.
-</Warning>
+</Callout>
 
 ## Requirements
 
@@ -349,12 +292,20 @@ sequenceDiagram
 ```
 
 <Steps>
-  <Step title="Install the Package">
-    Code and explanation for step 1.
-  </Step>
-  <Step title="Configure AppKit">
-    Code and explanation for step 2.
-  </Step>
+<Step>
+
+### Install the Package
+
+Code and explanation for step 1.
+
+</Step>
+<Step>
+
+### Configure AppKit
+
+Code and explanation for step 2.
+
+</Step>
 </Steps>
 
 ## Complete Example
@@ -375,11 +326,11 @@ sequenceDiagram
 
 ## Frequently Asked Questions
 
-<AccordionGroup>
+<Accordions multiple>
   <Accordion title="Common question 1?">
     Answer to question 1.
   </Accordion>
-</AccordionGroup>
+</Accordions>
 ````
 
 ---
@@ -388,12 +339,12 @@ sequenceDiagram
 
 ### Code Blocks
 - **Always specify the language** for syntax highlighting.
-- **Include a title** for the code block (becomes the filename display).
+- **Include a title** for the code block when it names a file: ` ```ts title="app.ts" `.
 - **Keep code focused**. Show only relevant code.
 - **Add comments** to explain non-obvious parts.
 - **Use realistic placeholder values** (`"YOUR_PROJECT_ID"`, not `"abc123"`).
 
-```typescript Installation
+```npm
 npm install @reown/appkit
 ```
 
@@ -415,12 +366,14 @@ Before publishing, verify:
 - [ ] No bold text used as headings
 - [ ] No first-person pronouns (we, our, us) referring to Reown
 - [ ] "Reown" used for brand attribution
-- [ ] Code blocks have language and title specified
-- [ ] `<CodeGroup>` used for multi-platform/multi-language examples
+- [ ] Code blocks have a language, and a `title` when they name a file
+- [ ] Code block tabs (`tab="..."`) used for multi-platform/multi-language examples
 - [ ] `<Steps>` used for sequential processes
-- [ ] `<AccordionGroup>` used for FAQs
-- [ ] `<Columns cols={2}>` with `<Card>` used for CTAs
+- [ ] `<Accordions>` used for FAQs
+- [ ] `<Cards>` with `<Card>` used for CTAs
 - [ ] Mermaid diagrams included for complex flows (technical docs)
-- [ ] Callouts use appropriate types (`<Note>`, `<Warning>`, `<Tip>`, etc.)
+- [ ] Callouts use appropriate types (`type="info"`, `"warning"`, `"idea"`, etc.)
+- [ ] New pages are added to `content/navigation.json`, and moved pages get a redirect in `redirects.json`
+- [ ] `pnpm build` passes
 - [ ] Prerequisites listed before installation
 - [ ] Page ends with clear next steps or CTAs

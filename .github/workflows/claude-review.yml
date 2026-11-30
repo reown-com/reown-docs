@@ -34,7 +34,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           project_context: |
-            This is the official documentation portal for Reown (formerly WalletConnect), built with Mintlify.
+            This is the official documentation portal for Reown (formerly WalletConnect), built with Fumadocs on Next.js. Read AGENTS.md for the project's conventions.
 
             CRITICAL: Before starting any PR review, you MUST read the tone of voice guidance at reown-tone-of-voice-extract.md in the repository root. All documentation content must comply with these voice and tone principles.
 
@@ -45,22 +45,22 @@ jobs:
             4. If the content has no violations, say so explicitly - do not invent issues.
 
             Architecture and Stack:
-            - Static documentation site using Mintlify framework rendering MDX files
+            - Static documentation site built with Fumadocs (Next.js static export, served by a Cloudflare Worker) rendering MDX files
             - Package manager: pnpm
             - Spell checking via cspell on all .md and .mdx files
             - Analytics integrations: PostHog and Google Tag Manager
-            - Central configuration in docs.json controlling navigation, theme (Aspen), redirects, and integrations
+            - Navigation in content/navigation.json (Mintlify's docs.json navigation schema), redirects in redirects.json
 
             Content Structure:
-            - appkit/ - Primary SDK documentation covering 11 platforms: React, Next.js, Vue, JavaScript, Svelte, Nuxt, React Native, Flutter, iOS (Swift), Android (Kotlin), Unity (C#)
-            - cloud/ - Cloud services docs: Relay (WebSocket), Blockchain API (RPC), Analytics, Explorer/WalletGuide
-            - advanced/ - Multichain RPC references (Sui, Stacks, Bitcoin), providers, security
-            - snippets/ - Reusable code examples shared across platform docs
-            - images/ - Static assets (icons, demos, screenshots)
+            - content/docs/appkit/ - Primary SDK documentation covering 11 platforms: React, Next.js, Vue, JavaScript, Svelte, Nuxt, React Native, Flutter, iOS (Swift), Android (Kotlin), Unity (C#)
+            - content/docs/cloud/ - Cloud services docs: Relay (WebSocket), Blockchain API (RPC), Analytics, Explorer/WalletGuide
+            - content/docs/advanced/ - Multichain RPC references (Sui, Stacks, Bitcoin), providers, security
+            - content/snippets/ - Reusable code examples shared across platform docs
+            - public/images/ - Static assets (icons, demos, screenshots)
 
             Key Patterns and Conventions:
             - Each platform SDK follows a consistent structure: core/installation, core/options, core/hooks or core/actions, core/components, core/theming
-            - MDX files use Mintlify components (Cards, Tabs, CodeGroups, Accordions)
+            - MDX files use Fumadocs components only (Callout, Cards/Card, Tabs/Tab, code block tabs, Accordions/Accordion, Steps/Step); Mintlify components such as <Note> or <CardGroup> break the build
             - Code examples demonstrate createAppKit() initialization with projectId, metadata, networks, and adapters
             - Redirects maintain backward compatibility from legacy WalletConnect/Web3Modal paths to current Reown paths
 
@@ -71,8 +71,8 @@ jobs:
 
             Review Focus:
             - Accuracy of code examples and SDK usage patterns
-            - Correct MDX syntax and Mintlify component usage
+            - Correct MDX syntax and Fumadocs component usage
             - Consistency across platform-specific documentation
-            - Valid links and redirect configurations in docs.json
+            - Valid links, navigation.json entries and redirects in redirects.json
             - Proper spelling (cspell is enforced)
             - Tone of voice compliance per reown-tone-of-voice-extract.md

@@ -1,0 +1,27 @@
+---
+title: Swaps
+---
+
+import Component from "@/content/snippets/appkit/shared/swaps.mdx";
+
+<Component  components={props.components} />
+
+## API
+
+```javascript
+<script setup lang="ts">
+import { useAppKit } from '@reown/appkit/vue'
+
+const { open } = useAppKit()
+
+function openSwaps() {
+  open({ view: 'Swap' })
+}
+</script>
+
+<template>
+  <client-only>
+    <button @click="openSwaps">Open Swaps</button>
+  </client-only>
+</template>
+```

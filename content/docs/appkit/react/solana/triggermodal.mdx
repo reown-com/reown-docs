@@ -1,0 +1,46 @@
+---
+title: "Triggermodal"
+---
+
+To open AppKit you can use our [**React components**](../core/components) or build your own button with AppKit [**hooks**](../core/hooks.mdx#useAppKit).
+
+<Tabs items={["React Component","Hooks"]}>
+<Tab value="React Component">
+
+```tsx
+import { AppKitButton } from "@reown/appkit/react";
+
+export default function ConnectButton() {
+  return <AppKitButton />;
+}
+```
+
+Learn more about the AppKit React components [here](../core/components)
+
+</Tab>
+<Tab value="Hooks">
+
+You can trigger the modal by calling the `open` function from `useAppKit` hook.
+
+```tsx
+import { useAppKit } from "@reown/appkit/react";
+
+export default function ConnectButton() {
+  // 4. Use modal hook
+  const { open } = useAppKit();
+
+  return (
+    <>
+      <button onClick={() => open()}>Open Connect Modal</button>
+      <button onClick={() => open({ view: "Networks" })}>
+        Open Network Modal
+      </button>
+    </>
+  );
+}
+```
+
+Learn more about the AppKit hooks [here](../core/hooks)
+
+</Tab>
+</Tabs>

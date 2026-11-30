@@ -1,0 +1,223 @@
+AppKit TRON provides a set of Vue components and composables to easily connect TRON wallets with your application.
+
+On top of your app set up the following configuration, making sure that all functions are called outside any Vue component to avoid unwanted rerenders.
+
+In your `App.vue` file set up the following configuration.
+
+```tsx
+<script setup lang="ts">
+
+import { createAppKit } from '@reown/appkit/vue'
+import { TronAdapter } from '@reown/appkit-adapter-tron'
+import { tronMainnet } from '@reown/appkit/networks'
+
+// Import wallet adapters you want to support
+import { TronLinkAdapter } from '@tronweb3/tronwallet-adapter-tronlink'
+
+// 1. Get projectId from https://dashboard.reown.com
+const projectId = 'YOUR_PROJECT_ID'
+
+// 2. Set the networks
+const networks = [tronMainnet]
+
+// 3. Set up TRON Adapter with wallet adapters
+const tronAdapter = new TronAdapter({
+  walletAdapters: [
+    new TronLinkAdapter({
+      openUrlWhenWalletNotFound: false,
+      checkTimeout: 3000
+    })
+  ]
+})
+
+// 4. Create a metadata object - optional
+const metadata = {
+  name: 'AppKit',
+  description: 'AppKit TRON Example',
+  url: 'https://example.com', // origin must match your domain & subdomain
+  icons: ['https://avatars.githubusercontent.com/u/179229932']
+}
+
+// 5. Create modal
+createAppKit({
+  adapters: [tronAdapter],
+  networks,
+  metadata,
+  projectId,
+  features: {
+    analytics: true, // Optional - defaults to your Cloud configuration
+    email: false,
+    socials: []
+  }
+})
+</script>
+
+<template> // Rest of your app ... </template>
+```
+
+## Install Wallet Adapters
+
+TRON adapter requires you to install wallet adapters separately. This gives you control over which wallets to support and reduces bundle size.
+
+<Tabs items={["TronLink","MetaMask","Trust Wallet","OKX Wallet","BitKeep","Binance Wallet"]}>
+<Tab value="TronLink">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-tronlink
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-tronlink
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-tronlink
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-tronlink
+```
+
+
+</Tab>
+
+<Tab value="MetaMask">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-metamask-tron
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-metamask-tron
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-metamask-tron
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-metamask-tron
+```
+
+
+</Tab>
+
+<Tab value="Trust Wallet">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-trust
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-trust
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-trust
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-trust
+```
+
+
+</Tab>
+
+<Tab value="OKX Wallet">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-okxwallet
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-okxwallet
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-okxwallet
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-okxwallet
+```
+
+
+</Tab>
+
+<Tab value="BitKeep">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-bitkeep
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-bitkeep
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-bitkeep
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-bitkeep
+```
+
+
+</Tab>
+
+<Tab value="Binance Wallet">
+
+
+```bash tab="npm"
+npm install @tronweb3/tronwallet-adapter-binance
+```
+
+```bash tab="Yarn"
+yarn add @tronweb3/tronwallet-adapter-binance
+```
+
+```bash tab="Bun"
+bun add @tronweb3/tronwallet-adapter-binance
+```
+
+```bash tab="pnpm"
+pnpm add @tronweb3/tronwallet-adapter-binance
+```
+
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+For a complete list of available TRON wallet adapters, visit the [official wallet adapter documentation](https://walletadapter.org/docs/guide/wallet-reference.html).
+</Callout>
+
+### Using Multiple Wallet Adapters
+
+After installing your desired wallet adapters, import and add them to the `walletAdapters` array when creating the TRON adapter:
+
+```tsx
+import { TronLinkAdapter } from '@tronweb3/tronwallet-adapter-tronlink'
+import { MetaMaskAdapter } from '@tronweb3/tronwallet-adapter-metamask-tron'
+import { TrustAdapter } from '@tronweb3/tronwallet-adapter-trust'
+import { OkxWalletAdapter } from '@tronweb3/tronwallet-adapter-okxwallet'
+
+const tronAdapter = new TronAdapter({
+  walletAdapters: [
+    new TronLinkAdapter({
+      openUrlWhenWalletNotFound: false,
+      checkTimeout: 3000
+    }),
+    new MetaMaskAdapter(),
+    new TrustAdapter(),
+    new OkxWalletAdapter({
+      openUrlWhenWalletNotFound: false
+    })
+  ]
+})
+```

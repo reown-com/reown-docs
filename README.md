@@ -1,104 +1,72 @@
 # Reown Documentation
 
-This repository contains the documentation for Reown. The documentation is built using [Mintlify](https://mintlify.com/).
+Reown's documentation site, built with [Fumadocs](https://fumadocs.dev) on Next.js. It was migrated from Mintlify, and every URL from the Mintlify site still works.
 
-## Contributing to the Documentation
+## Development
 
-We welcome contributions to improve our documentation! Here's how you can help:
+You need Node.js 22 and pnpm.
 
-### Creating a Pull Request
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # static export to out/: generates every page and fails on any broken MDX
+pnpm preview    # build, then serve out/ through the Cloudflare Worker at http://localhost:8787
+pnpm lint
+pnpm spell
+```
 
-1. Fork the repository
-2. Create a new branch for your changes:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. Make your changes to the documentation files
-4. Commit your changes:
-   ```bash
-   git add .
-   git commit -m "Description of your changes"
-   ```
-5. Push your changes to your fork:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-6. Create a Pull Request from your fork to the main repository
-7. Fill out the PR template with a description of your changes
-8. A team member will review your PR.
+`pnpm dev` doesn't run the Worker, so redirects and `.md` URLs only work in `pnpm preview`.
 
-### Running the Documentation Locally
+## Contributing
 
-To run the documentation locally, you'll need to have Node.js installed on your machine. Then follow these steps:
+1. Fork the repository and create a branch: `git checkout -b feature/your-feature-name`.
+2. Make your changes, then run `pnpm build` to check that every page still builds.
+3. Open a pull request and fill out the template. Every PR gets a preview URL in a comment.
 
-1. Install dependencies:
-   ```bash
-   pnpm install
-   ```
-2. Run the development server:
-   ```bash
-   pnpm run dev
-   ```
+See [`AGENTS.md`](./AGENTS.md) for the conventions: frontmatter, the MDX components, navigation, redirects and writing style. [`docs-writing-skill.mdx`](./docs-writing-skill.mdx) and [`reown-tone-of-voice-extract.md`](./reown-tone-of-voice-extract.md) cover voice and page structure.
 
-or 
+## Project layout
 
-1. Install the Mintlify CLI globally:
-   ```bash
-   npm install -g mintlify
-   ```
+| Path | What it is |
+| --- | --- |
+| `content/docs/**/*.mdx` | Pages. The file path is the URL (`content/docs/appkit/overview.mdx` → `/appkit/overview`; an `index.mdx` maps to its folder). |
+| `content/navigation.json` | The sidebar: dropdowns (AppKit - Overview, React, Next, …), groups and anchors. It uses the same schema as Mintlify's `docs.json` → `navigation`. |
+| `content/snippets/` | Reusable MDX partials (formerly `/snippets`). |
+| `redirects.json` | Redirects, applied by the Cloudflare Worker (`worker/index.ts`). |
+| `public/images/` | Images and videos, referenced as `/images/...`. |
+| `components/mdx.tsx` | Every component available in MDX without an import. |
+| `lib/navigation.tsx` | Turns `navigation.json` into the Fumadocs page tree. |
 
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/reown-docs.git
-   cd reown-docs
-   ```
+### Navigation (`content/navigation.json`)
 
-3. Start the development server:
-   ```bash
-   mintlify dev
-   ```
+| Mintlify concept | Rendered as |
+| --- | --- |
+| `dropdowns[]` (AppKit - Overview, React, Next, …) | The switcher at the top of the sidebar |
+| Top-level `group` | A section heading in the sidebar |
+| Nested `group` | A collapsible folder |
+| `global.anchors[]` | Links pinned above the sidebar (Report an Issue, Blog) |
+| A page not listed anywhere | Still gets a URL; its sidebar shows only the anchors |
 
-4. Open your browser and navigate to `http://localhost:3000` to view the documentation
+## Hosting
 
-The development server will automatically reload when you make changes to the documentation files.
+The site is a static export (`output: 'export'`) served by Cloudflare Workers Static Assets, configured in `wrangler.jsonc`. There is no Next.js server.
 
-### Documentation Structure
+- `out/`: every page, `/api/search.json`, `/llms*.txt`, the `.md` files, and OG images, all built by `pnpm build`.
+- `worker/index.ts`: runs in front of page URLs and handles the redirects from `redirects.json`, `/<page>.md`, and Markdown for clients sending `Accept: text/markdown`. Anything else is served straight from `out/`; unknown URLs get `out/404.html`.
+- Deploys: the `Deploy` GitHub Actions workflow (`.github/workflows/deploy.yml`) runs `wrangler deploy` on every push to `main`, and uploads a preview for every PR. It needs the `CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable.
 
-- `/api` - API documentation
-- `/advanced` - Advanced usage guides
-- `/appkit` - AppKit documentation
-- `/cloud` - Cloud documentation
-- `/components` - UI components documentation
-- `/snippets` - Code snippets and examples
-- `/web3modal` - Web3Modal documentation
-- `/walletkit` - WalletKit documentation
+## Built-in extras
 
-### Writing Documentation
+- `⌘K` search: the index is exported to `/api/search.json` at build time and searched in the browser.
+- The `.md` version of every page (`/appkit/overview.md`), plus `/llms.txt` and `/llms-full.txt`.
+- A "Copy page" button on every page.
+- OG images under `/og/...`.
+- PostHog and Google Tag Manager, on the same project and container as the Mintlify site.
 
-- Documentation files are written in MDX format
-- Images should be placed in the `/images` directory
-- Follow the existing documentation style and formatting
-- Use clear and concise language
-- Include code examples where appropriate
-- Test all code snippets to ensure they work as expected
+## Building a project with AI?
 
-### Building a project with AI?
+If you're using Cursor (or another AI-based IDE) to build a project with Reown AppKit, the [`reown-appkit.mdc`](./reown-appkit.mdc) file in this repository contains Cursor rules and type hints for AppKit. Copy it into your project's `.cursor/rules` folder. For more info, see [Cursor's documentation](https://docs.cursor.com/context/rules#project-rules).
 
-If you're using Cursor IDE (or another AI-based IDE) to build a project with Reown AppKit, we provide a `.mdc` file that enhances your development experience. The `reown-appkit.mdc` file in this repository contains Cursor-specific rules and type hints for Reown AppKit.
+## Need help?
 
-To use it in your project:
-
-1. Copy the `reown-appkit.mdc` file from this repository
-2. Create a `.cursor/rules` folder in your project's root directory (if it doesn't exist)
-3. Place the `.mdc` file in your project's `.cursor/rules` folder
-
-For more info, refer to [Cursor's documentation](https://docs.cursor.com/context/rules#project-rules).
-
-
-### Need Help?
-
-If you have any questions or need help with your contribution, please:
-1. Check the existing documentation
-2. Reach out to the team on [Discord](https://discord.gg/reown)
-
-Thank you for contributing to Reown's documentation! 
+Reach out to the team on [Discord](https://discord.gg/reown).

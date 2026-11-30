@@ -1,0 +1,411 @@
+---
+title: Installation
+---
+
+import CloudBanner from "@/content/snippets/cloud-banner.mdx";
+
+import UpgradeToAppKit2 from "@/content/snippets/appkit/shared/upgrade-to-appkit-2.mdx";
+
+import NuxtWagmiImplementation from "@/content/snippets/appkit/nuxt/wagmi/about/implementation.mdx";
+
+import NuxtEthersImplementation from "@/content/snippets/appkit/nuxt/ethers/about/implementation.mdx";
+
+import NuxtSolanaImplementation from "@/content/snippets/appkit/nuxt/solana/about/implementation.mdx";
+
+import NuxtBitcoinImplementation from "@/content/snippets/appkit/nuxt/bitcoin/about/implementation.mdx";
+
+import NuxtTonImplementation from "@/content/snippets/appkit/nuxt/ton/about/implementation.mdx";
+
+# Nuxt
+
+AppKit has support for [Wagmi](https://wagmi.sh/) and [Ethers v6](https://docs.ethers.org/v6/) on Ethereum, [@solana/web3.js](https://solana-labs.github.io/solana-web3.js/) on Solana, Bitcoin and TON.
+Choose one of these to get started.
+
+<Callout type="info">
+  AppKit for Nuxt requires SSR compatibility considerations. Make sure to use the `<client-only>` wrapper and configure your Nuxt app appropriately.
+</Callout>
+
+## Installation
+
+Try installing AppKit Skills to get AI-assisted guidance. Your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers","Solana","Bitcoin","TON"]}>
+<Tab value="Wagmi v3">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi viem @wagmi/vue @wagmi/connectors @tanstack/vue-query
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi viem @wagmi/vue @wagmi/connectors @tanstack/vue-query
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi viem @wagmi/vue @wagmi/connectors @tanstack/vue-query
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi viem @wagmi/vue @wagmi/connectors @tanstack/vue-query
+```
+
+
+
+</Tab>
+<Tab value="Wagmi v2">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem @wagmi/vue@0.3.x @tanstack/vue-query
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem @wagmi/vue@0.3.x @tanstack/vue-query
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem @wagmi/vue@0.3.x @tanstack/vue-query
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem @wagmi/vue@0.3.x @tanstack/vue-query
+```
+
+
+
+</Tab>
+<Tab value="Ethers">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+
+
+</Tab>
+<Tab value="Solana">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-solana
+```
+
+
+
+</Tab>
+<Tab value="Bitcoin">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+
+
+</Tab>
+<Tab value="TON">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ton
+```
+
+
+
+</Tab>
+</Tabs>
+
+## Cloud Configuration
+
+Create a new project on [Reown Dashboard](https://dashboard.reown.com) and obtain a new project ID.
+
+<CloudBanner  components={props.components} />
+
+## Implementation
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers","Solana","Bitcoin","TON"]}>
+<Tab value="Wagmi v3">
+<Cards>
+<Card title="Nuxt Wagmi Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit/tree/main/examples/nuxt-wagmi-solana-bitcoin">
+Check the Nuxt Wagmi example
+</Card>
+</Cards>
+
+<NuxtWagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Wagmi v2">
+
+The AppKit setup is the same for Wagmi v2 and Wagmi v3. Only the installed package versions differ.
+
+<NuxtWagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Ethers">
+
+<NuxtEthersImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Solana">
+<Callout type="warning">
+MetaMask does not currently support WalletConnect connections on Solana. The MetaMask team is working on adding this feature. In the meantime, we recommend using other wallets that support Solana. You can find the complete list of supported wallets on [WalletGuide](https://walletguide.walletconnect.com/).
+</Callout>
+
+<NuxtSolanaImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Bitcoin">
+
+<NuxtBitcoinImplementation  components={props.components} />
+
+</Tab>
+<Tab value="TON">
+
+<NuxtTonImplementation  components={props.components} />
+
+</Tab>
+</Tabs>
+
+## Trigger the modal
+
+<Callout type="info">
+  AppKit for Nuxt requires SSR compatibility considerations. Make sure to use the `<client-only>` wrapper and configure your Nuxt app appropriately.
+</Callout>
+
+<Tabs items={["AppKit","AppKit Core"]}>
+<Tab value="AppKit">
+
+To open AppKit you can use our [**web components**](/appkit/vue/core/components) or build your own button with AppKit [**composables**](/appkit/vue/core/composables#useAppKit).
+
+
+
+```vue tab="ConnectButton.vue"
+<template>
+  <client-only>
+    <appkit-button />
+  </client-only>
+</template>
+```
+
+```vue tab="ConnectButtonWithComposables.vue"
+<script setup lang="ts">
+import { useAppKit } from '@reown/appkit/vue'
+
+const { open } = useAppKit()
+</script>
+
+<template>
+  <client-only>
+    <button @click="open()">Open Connect Modal</button>
+    <button @click="open({ view: 'Networks' })">Open Network Modal</button>
+  </client-only>
+</template>
+```
+
+
+
+<Callout type="info">
+  The `<client-only>` wrapper ensures AppKit components only render on the client side, preventing SSR hydration issues.
+</Callout>
+
+</Tab>
+<Tab value="AppKit Core">
+
+To open AppKit Core you need to call the `connect` function from the Universal Connector.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+let session = ref(null)
+
+async function handleConnect() {
+  // universalConnector is the universal connector instance from the implementation section
+  if (!universalConnector) {
+    return
+  }
+
+  const { session: providerSession } = await universalConnector.connect()
+  session.value = providerSession
+}
+
+async function handleDisconnect() {
+  if (!universalConnector) {
+    return
+  }
+  await universalConnector.disconnect()
+  session.value = null
+}
+</script>
+
+<template>
+  <client-only>
+    <div>
+      <button @click="handleConnect">Open AppKit Core</button>
+      <button @click="handleDisconnect">Disconnect</button>
+    </div>
+  </client-only>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Blockchain Interaction
+
+<Tabs items={["Wagmi","Ethers"]}>
+
+<Tab value="Wagmi">
+You need to install @wagmi/core to interact with smart contracts:
+
+
+
+```bash tab="npm"
+npm install @wagmi/core
+```
+
+```bash tab="Yarn"
+yarn add @wagmi/core
+```
+
+```bash tab="Bun"
+bun add @wagmi/core
+```
+
+```bash tab="pnpm"
+pnpm add @wagmi/core
+```
+
+
+
+[Wagmi actions](https://wagmi.sh/core/api/actions/readContract) can help us interact with wallets and smart contracts:
+
+For this use case, we need to import the `wagmiConfig` from our AppKit WagmiAdapter configuration.
+
+```ts
+import { readContract } from '@wagmi/core'
+import { USDTAbi } from '../abi/USDTAbi'
+
+const USDTAddress = '0x...'
+
+const data = readContract(wagmiConfig, {
+  address: USDTAddress,
+  abi: USDTAbi,
+  functionName: 'totalSupply',
+  args: []
+})
+```
+
+Read more about Wagmi actions for smart contract interaction [here](https://wagmi.sh/core/actions/readContract).
+
+</Tab>
+<Tab value="Ethers">
+
+[Ethers](https://docs.ethers.org/v6/) can help us interact with wallets and smart contracts:
+
+```ts
+import { BrowserProvider, Contract, parseEther } from 'ethers'
+import { useAppKitProvider, useAppKitAccount } from '@reown/appkit/vue'
+
+const { walletProvider } = useAppKitProvider('eip155')
+const { address } = useAppKitAccount()
+
+if (!walletProvider) throw Error('No provider found')
+if (!address) throw Error('No address found')
+
+function sendTransaction() {
+  const tx = {
+    from: address,
+    to: '0x...', // any address
+    value: parseEther('0.0001')
+  }
+  const ethersProvider = new BrowserProvider(walletProvider)
+  const signer = await ethersProvider.getSigner()
+  const tx = await signer.sendTransaction(tx)
+  console.log('transaction:', tx)
+}
+```
+
+</Tab>
+</Tabs>
+
+## Using AppKit 1.x
+
+AppKit 1.x is still available if you are not ready to upgrade. Install the 1.x packages by pinning the version, for example `@reown/appkit@1.x` and `@reown/appkit-adapter-wagmi@1.x` (all `@reown/*` packages must use the same version).
+
+<UpgradeToAppKit2  components={props.components} />
+
+## AppKit Skills
+
+AppKit Skills provide AI-powered assistance for building with Reown AppKit. Once installed, your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.

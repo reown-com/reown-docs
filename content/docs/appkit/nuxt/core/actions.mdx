@@ -1,0 +1,31 @@
+---
+title: Actions
+---
+
+import NuxtWagmiActions from "@/content/snippets/appkit/nuxt/wagmi/actions.mdx";
+import NuxtEthersActions from "@/content/snippets/appkit/nuxt/ethers/actions.mdx";
+import NuxtSolanaActions from "@/content/snippets/appkit/nuxt/solana/actions.mdx";
+
+Actions are functions that will help you control the modal, subscribe to wallet events and interact with them and smart contracts.
+
+<Callout type="info">
+  When using AppKit actions in Nuxt, make sure to use them within `<client-only>` components for SSR compatibility.
+</Callout>
+
+<Tabs items={["Wagmi","Ethers","Solana"]}>
+<Tab value="Wagmi">
+
+<NuxtWagmiActions  components={props.components} />
+
+</Tab>
+<Tab value="Ethers">
+
+<NuxtEthersActions  components={props.components} />
+
+</Tab>
+<Tab value="Solana">
+
+<NuxtSolanaActions  components={props.components} />
+
+</Tab>
+</Tabs>

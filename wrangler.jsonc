@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reown-docs",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-06",
+  // Custom domains (docs.reown.com) are bound outside this repo
+  // (Terraform). Don't add routes here. workers.dev stays on for PR preview URLs.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    // `pnpm build` (output: 'export' in next.config.mjs)
+    "directory": "./out",
+    "binding": "ASSETS",
+    // /wallets → out/wallets.html
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs → out/404.html with a 404 status
+    "not_found_handling": "404-page",
+    // Page URLs go through worker/index.ts for redirects and Markdown. Files that can never be a
+    // page are served straight from out/ — the same paths proxy.ts skipped, plus the RSC payloads
+    // (*.txt) Next fetches on client-side navigation.
+    "run_worker_first": [
+      "/*",
+      "!/_next/*",
+      "!/api/*",
+      "!/og/*",
+      "!/llms.mdx/*",
+      "!/images/*",
+      "!/*.txt",
+      "!/sitemap.xml",
+      "!/favicon.ico"
+    ]
+  }
+}

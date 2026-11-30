@@ -1,0 +1,22 @@
+---
+title: Components
+---
+
+import Components from "@/content/snippets/appkit/shared/components.mdx";
+
+<Components  components={props.components} />
+
+<Callout type="info">
+  When using AppKit components in Nuxt, make sure to wrap them in `<client-only>` tags for SSR compatibility.
+</Callout>
+
+```javascript
+<template>
+  <client-only>
+    <appkit-button />
+    <appkit-network-button />
+    <appkit-connect-button />
+    <appkit-account-button />
+  </client-only>
+</template>
+```
