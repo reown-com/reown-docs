@@ -1,0 +1,563 @@
+---
+title: Installation
+---
+
+import CloudBanner from "@/content/snippets/cloud-banner.mdx";
+
+import UpgradeToAppKit2 from "@/content/snippets/appkit/shared/upgrade-to-appkit-2.mdx";
+
+import WagmiImplementation from "@/content/snippets/appkit/javascript/wagmi/about/implementation.mdx";
+
+import Ethers5Implementation from "@/content/snippets/appkit/javascript/ethers5/implementation.mdx";
+
+import EthersImplementation from "@/content/snippets/appkit/javascript/ethers/about/implementation.mdx";
+
+import SolanaImplementation from "@/content/snippets/appkit/javascript/solana/about/implementation.mdx";
+import SolanaPrograms from "@/content/snippets/appkit/javascript/solana/about/programs.mdx";
+
+import BitcoinImplementation from "@/content/snippets/appkit/javascript/bitcoin/about/implementation.mdx";
+
+import TonImplementation from "@/content/snippets/appkit/javascript/ton/about/implementation.mdx";
+
+import TronImplementation from "@/content/snippets/appkit/javascript/tron/about/implementation.mdx";
+
+import CoreImplementation from "@/content/snippets/appkit/javascript/core/about/implementation.mdx";
+
+AppKit provides seamless integration with multiple blockchain ecosystems. It supports [Wagmi](https://wagmi.sh/) and [Ethers v6](https://docs.ethers.org/v6/) on Ethereum,
+[@solana/web3.js](https://solana-labs.github.io/solana-web3.js/) on Solana, as well as Bitcoin, TON, TRON and other networks.
+
+<Callout type="info">
+  We recommend using [Vite](https://vitejs.dev/guide/#scaffolding-your-first-vite-project) to get
+  started with AppKit JavaScript.
+</Callout>
+
+## Installation
+
+Try installing AppKit Skills to get AI-assisted guidance. Your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.
+
+## Custom Installation
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers v5","Ethers","Solana","Bitcoin","TON","TRON","Others networks (AppKit Core)"]}>
+<Tab value="Wagmi v3">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @wagmi/connectors
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @wagmi/connectors
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @wagmi/connectors
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @wagmi/connectors
+```
+
+
+
+</Tab>
+<Tab value="Wagmi v2">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi wagmi@2.x viem
+```
+
+
+
+</Tab>
+<Tab value="Ethers v5">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+
+
+</Tab>
+<Tab value="Ethers">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+
+
+</Tab>
+<Tab value="Solana">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-solana
+```
+
+
+
+</Tab>
+<Tab value="Bitcoin">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+
+
+</Tab>
+<Tab value="TON">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ton
+```
+
+
+
+</Tab>
+<Tab value="TRON">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-tron
+```
+
+
+
+</Tab>
+<Tab value="Others networks (AppKit Core)">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-universal-connector @reown/appkit-common ethers
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-universal-connector @reown/appkit-common ethers
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-universal-connector @reown/appkit-common ethers
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-universal-connector @reown/appkit-common ethers
+```
+
+
+
+</Tab>
+</Tabs>
+
+## Cloud Configuration
+
+Create a new project on [Reown Dashboard](https://dashboard.reown.com) and obtain a new project ID.
+
+<CloudBanner  components={props.components} />
+
+## Implementation
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers v5","Ethers","Solana","Bitcoin","TON","TRON","Others networks (AppKit Core)"]}>
+<Tab value="Wagmi v3">
+<Cards>
+<Card title="wagmi Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-wagmi">
+Check the JavaScript wagmi example
+</Card>
+</Cards>
+
+<WagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Wagmi v2">
+
+The AppKit setup is the same for Wagmi v2 and Wagmi v3. Only the installed package versions differ.
+
+<WagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Ethers v5">
+
+<Ethers5Implementation  components={props.components} />
+
+</Tab>
+<Tab value="Ethers">
+<Cards>
+<Card title="ethers Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-ethers">
+Check the JavaScript ethers example
+</Card>
+</Cards>
+
+<EthersImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Solana">
+<Callout type="warning">
+MetaMask does not currently support WalletConnect connections on Solana. The MetaMask team is working on adding this feature. In the meantime, we recommend using other wallets that support Solana. You can find the complete list of supported wallets on [WalletGuide](https://walletguide.walletconnect.com/).
+</Callout>
+
+<Cards>
+<Card title="Solana Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-solana">
+Check the JavaScript Solana example
+</Card>
+</Cards>
+
+<SolanaImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Bitcoin">
+<Cards>
+<Card title="Bitcoin Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-bitcoin">
+Check the JavaScript Bitcoin example
+</Card>
+</Cards>
+
+<BitcoinImplementation  components={props.components} />
+
+</Tab>
+<Tab value="TON">
+<Cards>
+<Card title="TON Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-ton">
+Check the JavaScript TON example
+</Card>
+</Cards>
+
+<TonImplementation  components={props.components} />
+
+</Tab>
+<Tab value="TRON">
+
+<TronImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Others networks (AppKit Core)">
+<Cards>
+<Card title="AppKit Core Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/javascript/javascript-core-universal-connector">
+Check the JavaScript AppKit Core example for Sui and Stacks
+</Card>
+</Cards>
+
+<CoreImplementation  components={props.components} />
+
+</Tab>
+</Tabs>
+
+## Trigger the modal
+
+<Tabs items={["AppKit","AppKit Core"]}>
+<Tab value="AppKit">
+
+To open AppKit you can use our [**web component**](/appkit/javascript/core/components) or build your own button with AppKit [**actions**](/appkit/javascript/core/actions#open-and-close-the-modal).
+
+
+
+```tsx tab="ConnectButton.html"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HTML AppKit Example</title>
+  </head>
+  <body>
+    <appkit-button />
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+You can trigger the modal by calling the `open` function from the modal instance.
+
+```js tab="ConnectButtonWithFunctions.js"
+const modal = createAppKit({
+  adapters: [wagmiAdapter],
+  networks: [mainnet, arbitrum],
+  projectId
+})
+
+modal.open()
+```
+
+
+
+</Tab>
+<Tab value="AppKit Core">
+
+To open AppKit Core you need to call the `connect` function from the Universal Connector.
+
+```tsx
+<script>
+  let session = null
+
+  async function handleConnect() {
+    // universalConnector is the universal connector instance from the implementation section
+    if (!universalConnector) {
+      return
+    }
+
+    const { session: providerSession } = await universalConnector.connect()
+    session = providerSession
+  }
+
+  async function handleDisconnect() {
+    if (!universalConnector) {
+      return
+    }
+    await universalConnector.disconnect()
+    session = null
+  }
+
+  document.getElementById('open-connect-modal').addEventListener('click', handleConnect)
+  document.getElementById('disconnect').addEventListener('click', handleDisconnect)
+</script>
+
+<div>
+  <button id="open-connect-modal">Open AppKit Core</button>
+  <button id="disconnect">Disconnect</button>
+</div>
+```
+
+</Tab>
+</Tabs>
+
+## Blockchain Interaction
+
+<Tabs items={["Wagmi","Ethers","Solana"]}>
+
+<Tab value="Wagmi">
+You need to install @wagmi/core to interact with smart contracts:
+
+
+
+```bash tab="npm"
+npm install @wagmi/core
+```
+
+```bash tab="Yarn"
+yarn add @wagmi/core
+```
+
+```bash tab="Bun"
+bun a @wagmi/core
+```
+
+```bash tab="pnpm"
+pnpm add @wagmi/core
+```
+
+
+
+[Wagmi actions](https://wagmi.sh/core/api/actions/readContract) can help us interact with wallets and smart contracts:
+
+For this use case, we need to import the `wagmiConfig`from our AppKit WagmiAdapter configuration.
+
+```tsx
+import { readContract } from '@wagmi/core'
+import { USDTAbi } from '../abi/USDTAbi'
+
+const USDTAddress = '0x...'
+
+const data = readContract(wagmiConfig, {
+  address: USDTAddress,
+  abi: USDTAbi,
+  functionName: 'totalSupply',
+  args: []
+})
+```
+
+Read more about Wagmi actions for smart contract interaction [here](https://wagmi.sh/core/actions/readContract).
+
+</Tab>
+<Tab value="Ethers">
+
+[Ethers](https://docs.ethers.org/v6/) can help us interact with wallets and smart contracts:
+
+```tsx
+import { BrowserProvider, Contract, parseEther } from 'ethers'
+
+const provider = await modal.subscribeProviders(state => {
+  return state['eip155']
+})
+
+const addressFrom = await modal.subscribeAccount(state => {
+  return state
+})
+
+if (!provider) throw Error('No provider found')
+if (!addressFrom) throw Error('No address found')
+
+function sendTransaction() {
+  const tx = {
+    from: addressFrom,
+    to: '0x...', // any address
+    value: parseEther('0.0001')
+  }
+  const ethersProvider = new BrowserProvider(provider)
+  const signer = await ethersProvider.getSigner()
+  const tx = await signer.sendTransaction(tx)
+  console.log('transaction:', tx)
+}
+```
+
+</Tab>
+<Tab value="Solana">
+  <SolanaPrograms  components={props.components} />
+</Tab>
+</Tabs>
+
+## Using AppKit 1.x
+
+AppKit 1.x is still available if you are not ready to upgrade. Install the 1.x packages by pinning the version, for example `@reown/appkit@1.x` and `@reown/appkit-adapter-wagmi@1.x` (all `@reown/*` packages must use the same version).
+
+<Cards>
+<Card title="AppKit 1.x Examples" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/1.x/javascript">
+Check the JavaScript examples for AppKit 1.x
+</Card>
+</Cards>
+
+<UpgradeToAppKit2  components={props.components} />
+
+## Alternative Installation
+
+If you are starting from scratch, you can use the following methods to set up your project with Reown AppKit.
+
+<Accordions multiple>
+<Accordion title="AppKit Skills">
+  AppKit Skills provide AI-powered assistance for building with Reown AppKit. Once installed, your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.
+
+</Accordion>
+<Accordion title="AppKit CLI">
+  Reown offers a dedicated CLI to set up a minimal version of AppKit in the easiest and quickest way possible.
+
+To do this, please run the command below.
+
+```bash
+npx @reown/appkit-cli
+```
+
+After running the command, you will be prompted to confirm the installation of the CLI. Upon your confirmation, the CLI will request the following details:
+
+1. **Project Name**: Enter the name for your project.
+2. **Framework**: Select your preferred framework or library. Currently, you have three options: React, Next.js, and Vue.
+3. **Network-Specific libraries**: Choose whether you want to install Wagmi, Ethers, Solana, or Multichain (EVM + Solana).
+
+After providing the project name and selecting your preferences, the CLI will install a minimal example of AppKit with your preferred blockchain library. The example will be pre-configured with a `projectId` that will only work on `localhost`.
+
+To fully configure your project, please obtain a `projectId` from the Reown Dashboard and update your project accordingly.
+
+**Refer to [this section](#cloud-configuration) for more information.**
+
+</Accordion>
+</Accordions>

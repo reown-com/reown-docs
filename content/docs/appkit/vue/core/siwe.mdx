@@ -1,0 +1,98 @@
+---
+title: Sign In With Ethereum
+sidebarTitle: One-Click Auth (SIWE)
+---
+
+import SiweCode from "@/content/snippets/appkit/shared/siwe/code.mdx";
+import SiweParams from "@/content/snippets/appkit/shared/siwe/parameters.mdx";
+
+<Callout type="warning">
+**SIWE is being migrated to SIWX.** We recommend using [SIWX (Sign In With X)](/appkit/authentication/siwx/default) for new implementations as it provides multichain authentication support. For existing SIWE implementations, see the [migration guide](/appkit/authentication/siwx/default#migrating-from-siwe-to-siwx).
+</Callout>
+
+AppKit provides a simple solution for integrating with "Sign In With Ethereum" (SIWE), a new form of authentication that enables users to control their digital identity with their Ethereum account.
+SIWE is a standard also known as [EIP-4361](https://docs.login.xyz/general-information/siwe-overview/eip-4361).
+
+## One-Click Auth
+
+**One-Click Auth** represents a key advancement within WalletConnect v2, streamlining the user authentication process in AppKit by enabling them to seamlessly connect with a wallet and sign a SIWE message with just one click.
+
+Connecting a wallet, proving control of an address with an off-chain signature, authorizing specific actions. These are the kinds of authorizations that can be encoded as ["ReCaps"](https://eips.ethereum.org/EIPS/eip-5573). ReCaps are permissions for a specific website or dapp that can be compactly encoded as a long string in the message you sign and translated by any wallet into a straight-forward one-sentence summary.
+WalletConnect uses permissions expressed as ReCaps to enable a One-Click Authentication.
+
+## Installation
+
+<Tabs items={["One-Click Auth","Legacy"]}>
+<Tab value="One-Click Auth">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit-siwe siwe
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit-siwe siwe
+```
+
+```bash tab="Bun"
+bun a @reown/appkit-siwe siwe
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit-siwe siwe
+```
+
+
+</Tab>
+<Tab value="Legacy">
+
+<Callout type="warning">For a better UX we recommend using One-Click Auth.</Callout>
+
+Install the AppKit SIWE package, additionally we also recommend installing [siwe](https://docs.login.xyz/) which will abstract a lot of the required logic.
+
+
+
+```bash tab="npm"
+npm install @reown/appkit-siwe siwe
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit-siwe siwe
+```
+
+```bash tab="Bun"
+bun a @reown/appkit-siwe siwe
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit-siwe siwe
+```
+
+
+</Tab>
+</Tabs>
+
+## Configure your SIWE Client
+
+<SiweCode  components={props.components} />
+
+## Initialize AppKit with your `siweConfig`
+
+```ts
+// Pass your siweConfig inside the createAppKit() function
+const modal = createAppKit({
+  adapters: [wagmiAdapter], //or your Ethers adapter
+  projectId,
+  networks: [mainnet, arbitrum],
+  defaultNetwork: mainnet,
+  features: {
+    analytics: true, // Optional - defaults to your Cloud configuration
+  },
+  siweConfig: siweConfig, // pass your siweConfig
+});
+```
+
+## SIWE Config Parameters
+
+<SiweParams  components={props.components} />

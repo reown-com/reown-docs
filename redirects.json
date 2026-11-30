@@ -1,0 +1,134 @@
+[
+  {
+    "source": "/2.0/:path*",
+    "destination": "/:path*"
+  },
+  {
+    "source": "/appkit/features/email",
+    "destination": "/appkit/features/socials"
+  },
+  {
+    "source": "/web3modal/:path*",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/web3inbox/:path*",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/web3wallet/:path*",
+    "destination": "/walletkit/overview"
+  },
+  {
+    "source": "/advanced/multichain/chain-list",
+    "destination": "cloud/chains/chain-list"
+  },
+  {
+    "source": "/advanced/rpc-reference/:path*",
+    "destination": "/advanced/multichain/rpc-reference/:path*"
+  },
+  {
+    "source": "/appkit/features/telegram-mini-apps",
+    "destination": "https://reown.com/learn/how-to-build-a-telegram-mini-app"
+  },
+  {
+    "source": "/appkit/integrations/telegram-mini-apps",
+    "destination": "https://reown.com/learn/how-to-build-a-telegram-mini-app"
+  },
+  {
+    "source": "/appkit/recipes/telegram-mini-app",
+    "destination": "https://reown.com/learn/how-to-build-a-telegram-mini-app"
+  },
+  {
+    "source": "/appkit/migration/index",
+    "destination": "/appkit/migration/from-privy-next"
+  },
+  {
+    "source": "/appkit/recipes/gtm-checklist",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/appkit/payments/one-click-checkout",
+    "destination": "/appkit/payments/overview"
+  },
+  {
+    "source": "/appkit/payments/pay-with-exchange",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/payments/pay-with-self-custodial-wallets",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/react/payments/pay-with-exchange",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/react/payments/pay-with-self-custodial-wallets",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/react/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/next/payments/pay-with-exchange",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/next/payments/pay-with-self-custodial-wallets",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/next/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/vue/payments/pay-with-exchange",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/vue/payments/pay-with-self-custodial-wallets",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/vue/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/javascript/payments/pay-with-exchange",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/javascript/payments/pay-with-self-custodial-wallets",
+    "destination": "https://docs.walletconnect.com/payments/overview"
+  },
+  {
+    "source": "/appkit/javascript/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/flutter/payments/deposit-with-exchange",
+    "destination": "https://walletconnect.com/payments/account-top-ups-deposits"
+  },
+  {
+    "source": "/appkit/features/chain-abstraction",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/appkit/react/early-access/chain-abstraction",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/appkit/next/early-access/chain-abstraction",
+    "destination": "/appkit/overview"
+  },
+  {
+    "source": "/appkit/next/experimental/chain-abstraction",
+    "destination": "/appkit/overview"
+  }
+]

@@ -1,0 +1,64 @@
+To open AppKit you can use our [**web component**](/appkit/javascript/core/components) or build your own button with AppKit [**actions**](/appkit/javascript/core/actions#open-and-close-the-modal).
+
+<Tabs items={["Web Component","Actions"]}>
+<Tab value="Web Component">
+
+```html {3,4}
+  <body>
+    <div id="app">
+      <appkit-button />
+      <appkit-network-button />
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+```
+
+Learn more about the AppKit web components [here](/appkit/javascript/core/components)
+
+<Callout type="info">
+Web components are global html elements that don't require importing.
+</Callout>
+
+</Tab>
+<Tab value="Actions">
+
+You can trigger the modal by calling the `open` function from a modal instance returned by `createAppKit`.
+
+Let's first add two html button elements into our `index.html` file:
+
+```html {9,10}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HTML Example</title>
+  </head>
+  <body>
+    <div id="app">
+      <button id="open-connect-modal">Open Modal</button>
+      <button id="open-network-modal">Open Networks</button>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+Following with our `main.js` file, we can now add the needed logic to open the modal:
+
+```ts
+// Trigger modal programaticaly
+// Add this code inside `main.js` file at the end of the code file
+const openConnectModalBtn = document.getElementById("open-connect-modal");
+const openNetworkModalBtn = document.getElementById("open-network-modal");
+
+openConnectModalBtn.addEventListener("click", () => modal.open());
+openNetworkModalBtn.addEventListener("click", () =>
+  modal.open({ view: "Networks" })
+);
+```
+
+Learn more about the AppKit actions [here](/appkit/javascript/core/actions)
+
+</Tab>
+</Tabs>

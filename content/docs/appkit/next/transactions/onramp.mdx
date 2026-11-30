@@ -1,0 +1,17 @@
+---
+title: On-Ramp
+---
+
+import Onramp from "@/content/snippets/appkit/shared/onramp.mdx";
+
+<Onramp  components={props.components} />
+
+## On-Ramp API
+
+You can programmatically open the On-Ramp modal.
+
+```
+const { open } = useAppKit()
+
+open({ view: 'OnRampProviders' })
+```

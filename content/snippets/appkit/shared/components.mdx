@@ -1,0 +1,67 @@
+AppKit provides pre-built UI components that you can use to trigger the modal or display wallet information.
+
+## React Components
+
+For React and Next.js applications, you can use React components instead of HTML elements:
+
+```tsx
+import { 
+  AppKitButton, 
+  AppKitConnectButton, 
+  AppKitAccountButton, 
+  AppKitNetworkButton 
+} from "@reown/appkit/react";
+
+export default function MyApp() {
+  return (
+    <div>
+      <AppKitButton />
+      <AppKitConnectButton />
+      <AppKitAccountButton />
+      <AppKitNetworkButton />
+    </div>
+  );
+}
+```
+
+## HTML Elements
+
+AppKit's [web components](https://www.webcomponents.org/) are custom and reusable HTML tags. They will work across modern browsers, and can be used with any JavaScript library or framework that works with HTML.
+
+<Callout type="info">
+  Web components are global html elements that don't require importing.
+</Callout>
+
+### List of optional properties for AppKit web components
+
+### `<appkit-button />`
+
+| Variable       | Description                                                                                            | Type                               |
+| -------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| `disabled`     | Enable or disable the button.                                                                          | `boolean`                          |
+| `balance`      | Show or hide the user's balance.                                                                       | `'show'   \| 'hide'`               |
+| `size`         | Default size for the button.                                                                           | `'md'     \| 'sm'`                 |
+| `label`        | The text shown in the button.                                                                          | `string`                           |
+| `loadingLabel` | The text shown in the button when the modal is open.                                                   | `string`                           |
+| `namespace`    | Option to show specific namespace account info. Note: `eip155` is for EVM and `bip122` is for Bitcoin. | `'eip155' \| 'solana' \| 'bip122'` |
+
+### `<appkit-account-button />`
+
+| Variable   | Description                      | Type                 |
+| ---------- | -------------------------------- | -------------------- |
+| `disabled` | Enable or disable the button.    | `boolean`            |
+| `balance`  | Show or hide the user's balance. | `'show'   \| 'hide'` |
+
+### `<appkit-connect-button />`
+
+| Variable       | Description                                          | Type              |
+| -------------- | ---------------------------------------------------- | ----------------- |
+| `size`         | Default size for the button.                         | `'md'    \| 'sm'` |
+| `label`        | The text shown in the button.                        | `string`          |
+| `loadingLabel` | The text shown in the button when the modal is open. | `string`          |
+
+### `<appkit-network-button />`
+
+| Variable   | Description                   | Type      |
+| ---------- | ----------------------------- | --------- |
+| `disabled` | Enable or disable the button. | `boolean` |

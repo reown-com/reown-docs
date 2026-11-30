@@ -1,11 +1,11 @@
 {
     "version": "0.2",
     "language": "en",
-    "ignorePaths": ["node_modules", "dist", "build", 
-                "docs/advanced/multichain/polkadot/dapp-integration-guide.md", "docs/web3modal/v2/_partials/themeVariablesTable.mdx", 
-                "docs/web3modal/v2/_partials/wcModalThemeVariablesTable.mdx", "docs/advanced/multichain/polkadot/wallet-integration-guide.md",
-                "docs/advanced/multichain/rpc-reference/bitcoin-rpc.md", "docs/advanced/multichain/rpc-reference/dogecoin-rpc.md",
-                "docs/advanced/multichain/rpc-reference/everscale-rpc.md", "docs/advanced/multichain/rpc-reference/litecoin-rpc.md"
+    "ignorePaths": ["node_modules", "dist", "build", "out", ".next", "public", 
+                "content/docs/advanced/multichain/polkadot/dapp-integration-guide.md", "content/docs/web3modal/v2/_partials/themeVariablesTable.mdx", 
+                "content/docs/web3modal/v2/_partials/wcModalThemeVariablesTable.mdx", "content/docs/advanced/multichain/polkadot/wallet-integration-guide.md",
+                "content/docs/advanced/multichain/rpc-reference/bitcoin-rpc.md", "content/docs/advanced/multichain/rpc-reference/dogecoin-rpc.md",
+                "content/docs/advanced/multichain/rpc-reference/everscale-rpc.md", "content/docs/advanced/multichain/rpc-reference/litecoin-rpc.md"
 
             ],
     "overrides": [

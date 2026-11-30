@@ -1,0 +1,506 @@
+---
+title: Installation
+---
+
+import CloudBanner from "@/content/snippets/cloud-banner.mdx";
+
+import UpgradeToAppKit2 from "@/content/snippets/appkit/shared/upgrade-to-appkit-2.mdx";
+
+import WagmiImplementation from "@/content/snippets/appkit/vue/wagmi/about/implementation.mdx";
+
+import Ethers5Implementation from "@/content/snippets/appkit/vue/ethers5/implementation.mdx";
+
+import EthersImplementation from "@/content/snippets/appkit/vue/ethers/about/implementation.mdx";
+import SolanaImplementation from "@/content/snippets/appkit/vue/solana/implementation.mdx";
+import SolanaPrograms from "@/content/snippets/appkit/vue/solana/programs.mdx";
+
+import BitcoinImplementation from "@/content/snippets/appkit/vue/bitcoin/about/implementation.mdx";
+
+import TonImplementation from "@/content/snippets/appkit/vue/ton/about/implementation.mdx";
+
+import TronImplementation from "@/content/snippets/appkit/vue/tron/about/implementation.mdx";
+
+## Introduction
+
+AppKit has support for [Wagmi](https://wagmi.sh/) and [Ethers v6](https://docs.ethers.org/v6/) on Ethereum, [@solana/web3.js](https://solana-labs.github.io/solana-web3.js/) on Solana, Bitcoin, TON and TRON.
+Choose one of these to get started.
+
+## Installation
+
+Try installing AppKit Skills to get AI-assisted guidance. Your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.
+
+## Custom Installation
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers v5","Ethers","Solana","Bitcoin","TON","TRON"]}>
+<Tab value="Wagmi v3">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue @wagmi/connectors viem
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue @wagmi/connectors viem
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue @wagmi/connectors viem
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue @wagmi/connectors viem
+```
+
+
+
+</Tab>
+<Tab value="Wagmi v2">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue@0.3.x viem
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue@0.3.x viem
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue@0.3.x viem
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-wagmi @tanstack/vue-query @wagmi/vue@0.3.x viem
+```
+
+
+
+</Tab>
+<Tab value="Ethers v5">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ethers5 ethers@5.7.2
+```
+
+
+
+</Tab>
+<Tab value="Ethers">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ethers ethers
+```
+
+
+
+</Tab>
+<Tab value="Solana">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-solana
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-solana
+```
+
+
+
+</Tab>
+<Tab value="Bitcoin">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-bitcoin
+```
+
+
+
+</Tab>
+<Tab value="TON">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-ton
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-ton
+```
+
+
+
+</Tab>
+<Tab value="TRON">
+
+
+
+```bash tab="npm"
+npm install @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="Yarn"
+yarn add @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="Bun"
+bun add @reown/appkit @reown/appkit-adapter-tron
+```
+
+```bash tab="pnpm"
+pnpm add @reown/appkit @reown/appkit-adapter-tron
+```
+
+
+
+</Tab>
+</Tabs>
+
+<CloudBanner  components={props.components} />
+
+## Cloud Configuration
+
+Create a new project on [Reown Dashboard](https://dashboard.reown.com) and obtain a new project ID.
+
+## Implementation
+
+<Tabs items={["Wagmi v3","Wagmi v2","Ethers v5","Ethers","Solana","Bitcoin","TON","TRON"]}>
+<Tab value="Wagmi v3">
+<Cards>
+<Card title="wagmi Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/vue/vue-wagmi">
+Check the Vue wagmi example
+</Card>
+</Cards>
+
+<WagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Wagmi v2">
+
+The AppKit setup is the same for Wagmi v2 and Wagmi v3. Only the installed package versions differ.
+
+<WagmiImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Ethers v5">
+
+<Ethers5Implementation  components={props.components} />
+
+</Tab>
+<Tab value="Ethers">
+<Cards>
+<Card title="ethers Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/vue/vue-ethers">
+Check the Vue ethers example
+</Card>
+</Cards>
+
+<EthersImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Solana">
+<Callout type="warning">
+MetaMask does not currently support WalletConnect connections on Solana. The MetaMask team is working on adding this feature. In the meantime, we recommend using other wallets that support Solana. You can find the complete list of supported wallets on [WalletGuide](https://walletguide.walletconnect.com/).
+</Callout>
+
+<Cards>
+<Card title="Solana Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/vue/vue-solana">
+Check the Vue Solana example
+</Card>
+</Cards>
+<SolanaImplementation  components={props.components} />
+
+</Tab>
+<Tab value="Bitcoin">
+<Cards>
+<Card title="Bitcoin Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/vue/vue-bitcoin">
+Check the Vue Bitcoin example
+</Card>
+</Cards>
+
+<BitcoinImplementation  components={props.components} />
+
+</Tab>
+<Tab value="TON">
+<Cards>
+<Card title="TON Example" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/vue/vue-ton">
+Check the Vue TON example
+</Card>
+</Cards>
+
+<TonImplementation  components={props.components} />
+
+</Tab>
+<Tab value="TRON">
+
+<TronImplementation  components={props.components} />
+
+</Tab>
+</Tabs>
+
+## Trigger the modal
+
+<Tabs items={["AppKit","AppKit Core"]}>
+<Tab value="AppKit">
+
+To open AppKit you can use our [**web components**](/appkit/vue/core/components) or build your own button with AppKit [**composables**](/appkit/vue/core/composables#useAppKit).
+
+
+
+```vue tab="ConnectButton.vue"
+<template>
+  <appkit-button />
+</template>
+```
+
+```vue tab="ConnectButtonWithComposables.vue"
+<script setup lang="ts">
+import { useAppKit } from '@reown/appkit/vue'
+
+const { open } = useAppKit()
+</script>
+
+<template>
+  <button @click="open()">Open Connect Modal</button>
+  <button @click="open({ view: 'Networks' })">Open Network Modal</button>
+</template>
+```
+
+
+
+</Tab>
+<Tab value="AppKit Core">
+
+To open AppKit Core you need to call the `connect` function from the Universal Connector.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+let session = ref(null)
+
+async function handleConnect() {
+  // universalConnector is the universal connector instance from the implementation section
+  if (!universalConnector) {
+    return
+  }
+
+  const { session: providerSession } = await universalConnector.connect()
+  session.value = providerSession
+}
+
+async function handleDisconnect() {
+  if (!universalConnector) {
+    return
+  }
+  await universalConnector.disconnect()
+  session.value = null
+}
+</script>
+
+<template>
+  <div>
+    <button @click="handleConnect">Open AppKit Core</button>
+    <button @click="handleDisconnect">Disconnect</button>
+  </div>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Smart Contract Interaction
+
+<Tabs items={["Wagmi","Ethers","Solana"]}>
+<Tab value="Wagmi">
+
+[Wagmi actions](https://wagmi.sh/core/api/actions/readContract) can help us interact with wallets and smart contracts:
+
+```html
+<script setup lang="ts">
+  import { readContract } from '@wagmi/core'
+  import { USDTAbi } from '../abi/USDTAbi'
+
+  const USDTAddress = '0x...'
+
+  const data = readContract({
+    abi: USDTAbi,
+    address: USDTAddress,
+    functionName: 'symbol'
+  })
+</script>
+```
+
+Read more about Wagmi actions for smart contract interaction [here](https://wagmi.sh/core/actions/readContract).
+
+</Tab>
+<Tab value="Ethers">
+
+[Ethers](https://docs.ethers.org/v6/) can help us interact with wallets and smart contracts:
+
+```html
+<script setup lang="ts">
+  import { useAppKitProvider, useAppKitAccount } from '@reown/appkit/vue'
+  import { BrowserProvider, Contract, formatUnits } from 'ethers'
+
+  const USDTAddress = '0x617f3112bf5397D0467D315cC709EF968D9ba546'
+
+  // The ERC-20 Contract ABI, which is a common contract interface
+  // for tokens (this is the Human-Readable ABI format)
+  const USDTAbi = [
+    'function name() view returns (string)',
+    'function symbol() view returns (string)',
+    'function balanceOf(address) view returns (uint)',
+    'function transfer(address to, uint amount)',
+    'event Transfer(address indexed from, address indexed to, uint amount)'
+  ]
+
+  function Components() {
+    const { address, isConnected } = useAppKitAccount()
+    const { walletProvider } = useAppKitProvider('eip155')
+
+    async function getBalance() {
+      if (!isConnected) throw Error('User disconnected')
+
+      const ethersProvider = new BrowserProvider(walletProvider)
+      const signer = await ethersProvider.getSigner()
+      // The Contract object
+      const USDTContract = new Contract(USDTAddress, USDTAbi, signer)
+      const USDTBalance = await USDTContract.balanceOf(address)
+
+      console.log(formatUnits(USDTBalance, 18))
+    }
+    return <button onClick={getBalance}>Get User Balance</button>
+  }
+</script>
+```
+
+</Tab>
+
+<Tab value="Solana">
+  <SolanaPrograms  components={props.components} />
+</Tab>
+
+</Tabs>
+
+## Using AppKit 1.x
+
+AppKit 1.x is still available if you are not ready to upgrade. Install the 1.x packages by pinning the version, for example `@reown/appkit@1.x` and `@reown/appkit-adapter-wagmi@1.x` (all `@reown/*` packages must use the same version).
+
+<Cards>
+<Card title="AppKit 1.x Examples" icon={<Icon icon="github" />} href="https://github.com/reown-com/appkit-web-examples/tree/main/1.x/vue">
+Check the Vue examples for AppKit 1.x
+</Card>
+</Cards>
+
+<UpgradeToAppKit2  components={props.components} />
+
+## Alternative Installation
+
+If you are starting from scratch, you can use the following methods to set up your project with Reown AppKit.
+
+<Accordions multiple>
+<Accordion title="AppKit Skills">
+  AppKit Skills provide AI-powered assistance for building with Reown AppKit. Once installed, your AI coding assistant can help you set up, build, and debug your AppKit integration.
+
+To install AppKit Skills, run the following command in your terminal:
+
+```bash
+npx skills add https://github.com/reown-com/skills --skill appkit --agent '*'
+```
+
+After installation, you can ask your AI assistant for help with AppKit setup, implementation, and troubleshooting.
+
+</Accordion>
+<Accordion title="AppKit CLI">
+  Reown offers a dedicated CLI to set up a minimal version of AppKit in the easiest and quickest way possible.
+
+To do this, please run the command below.
+
+```bash
+npx @reown/appkit-cli
+```
+
+After running the command, you will be prompted to confirm the installation of the CLI. Upon your confirmation, the CLI will request the following details:
+
+1. **Project Name**: Enter the name for your project.
+2. **Framework**: Select your preferred framework or library. Currently, you have three options: React, Next.js, and Vue.
+3. **Network-Specific libraries**: Choose whether you want to install Wagmi, Ethers, Solana, or Multichain (EVM + Solana).
+
+After providing the project name and selecting your preferences, the CLI will install a minimal example of AppKit with your preferred blockchain library. The example will be pre-configured with a `projectId` that will only work on `localhost`.
+
+To fully configure your project, please obtain a `projectId` from the Reown Dashboard and update your project accordingly.
+
+**Refer to [this section](#cloud-configuration) for more information.**
+
+</Accordion>
+</Accordions>
