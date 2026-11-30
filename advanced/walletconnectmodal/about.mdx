@@ -211,6 +211,10 @@ Example:
 </array>
 ```
 
+<Note>
+Starting with iOS 27, Apple only allows a maximum of 25 entries in this array (previously 50), so every entry beyond the 25th will not be considered. See note here: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)#Discussion
+</Note>
+
 ##### For Android:
 
 1. Open your `AndroidManifest.xml` file.
@@ -324,6 +328,10 @@ Your configuration should look like this:
   }
 }
 ```
+
+<Note>
+Starting with iOS 27, Apple only allows a maximum of 25 entries in this array (previously 50), so every entry beyond the 25th will not be considered. See note here: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)#Discussion
+</Note>
 
 Configuring wallet detection for Android is not supported through Expo, as there's no direct way to add the required queries. This configuration is specifically for iOS in an Expo project.
 
@@ -480,6 +488,10 @@ Example:
     </dict>
 </plist>
 ```
+
+<Note>
+Starting with iOS 27, Apple only allows a maximum of 25 entries in this array (previously 50), so every entry beyond the 25th will not be considered. See note here: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)#Discussion
+</Note>
 
 </Tab>
 </Tabs>
