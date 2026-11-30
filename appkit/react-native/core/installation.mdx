@@ -536,6 +536,10 @@ Your configuration should look like this:
 }
 ```
 
+<Note>
+Starting with iOS 27, Apple only allows a maximum of 25 entries in this array (previously 50), so every entry beyond the 25th will not be considered. See [Apple's documentation](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)#Discussion) for details.
+</Note>
+
 </Tab>
 <Tab title="Android">
 To enable AppKit to detect wallets installed on the device in your Expo project for Android, follow these steps:
@@ -621,6 +625,10 @@ Example:
   <!-- Add other wallet schemes names here -->
 </array>
 ```
+
+<Note>
+Starting with iOS 27, Apple only allows a maximum of 25 entries in this array (previously 50), so every entry beyond the 25th will not be considered. See [Apple's documentation](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)#Discussion) for details.
+</Note>
 
 </Tab>
 
