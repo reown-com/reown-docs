@@ -42,7 +42,23 @@
     },
     {
       "source": "/web3wallet/:path*",
-      "destination": "/walletkit/overview"
+      "destination": "/advanced/walletkit-migration"
+    },
+    {
+      "source": "/walletkit/:path*",
+      "destination": "/advanced/walletkit-migration"
+    },
+    {
+      "source": "/advanced/walletconnect-deprecations",
+      "destination": "https://docs.walletconnect.com/wallets/more/web3wallet-migration/quickstart"
+    },
+    {
+      "source": "/cloud/explorer-submission",
+      "destination": "https://docs.walletconnect.com/wallets/walletguide/submit-wallet"
+    },
+    {
+      "source": "/advanced/api/sign/wallet-usage",
+      "destination": "/advanced/walletkit-migration"
     },
     {
       "source": "/advanced/multichain/chain-list",
